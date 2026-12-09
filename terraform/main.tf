@@ -15,9 +15,11 @@ locals {
     for f in fileset("${path.module}/../detections/eventbridge", "*.json") :
     trimsuffix(f, ".json") => jsondecode(file("${path.module}/../detections/eventbridge/${f}"))
   }
+  # Ternary, not ||. Terraform before 1.12 evaluates both sides of ||, so
+  # contains(null, ...) fails planning when detection_rules_enabled is unset.
   rules = {
     for name, rule in local.all_rules : name => rule
-    if var.detection_rules_enabled == null || contains(var.detection_rules_enabled, name)
+    if var.detection_rules_enabled == null ? true : contains(var.detection_rules_enabled, name)
   }
 }
 
