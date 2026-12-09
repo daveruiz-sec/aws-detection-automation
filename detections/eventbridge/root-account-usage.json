@@ -1,0 +1,26 @@
+{
+  "name": "root-account-usage",
+  "description": "Root account API or console activity",
+  "mitre_attack": "TA0001 / T1078.004",
+  "severity": "HIGH",
+  "pattern": {
+    "detail-type": [
+      "AWS API Call via CloudTrail",
+      "AWS Console Sign In via CloudTrail"
+    ],
+    "detail": {
+      "userIdentity": {
+        "type": [
+          "Root"
+        ]
+      },
+      "eventType": [
+        {
+          "anything-but": [
+            "AwsServiceEvent"
+          ]
+        }
+      ]
+    }
+  }
+}

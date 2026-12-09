@@ -1,0 +1,25 @@
+{
+  "name": "guardduty-disabled",
+  "description": "GuardDuty detector deleted or disassociated",
+  "mitre_attack": "T1562.001",
+  "severity": "CRITICAL",
+  "pattern": {
+    "source": [
+      "aws.guardduty"
+    ],
+    "detail-type": [
+      "AWS API Call via CloudTrail"
+    ],
+    "detail": {
+      "eventSource": [
+        "guardduty.amazonaws.com"
+      ],
+      "eventName": [
+        "DeleteDetector",
+        "DisassociateFromAdministratorAccount",
+        "DisassociateMembers",
+        "StopMonitoringMembers"
+      ]
+    }
+  }
+}

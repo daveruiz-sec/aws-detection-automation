@@ -1,0 +1,25 @@
+{
+  "name": "cloudtrail-tampering",
+  "description": "CloudTrail logging stopped, deleted or reconfigured",
+  "mitre_attack": "T1562.008",
+  "severity": "CRITICAL",
+  "pattern": {
+    "source": [
+      "aws.cloudtrail"
+    ],
+    "detail-type": [
+      "AWS API Call via CloudTrail"
+    ],
+    "detail": {
+      "eventSource": [
+        "cloudtrail.amazonaws.com"
+      ],
+      "eventName": [
+        "StopLogging",
+        "DeleteTrail",
+        "UpdateTrail",
+        "PutEventSelectors"
+      ]
+    }
+  }
+}

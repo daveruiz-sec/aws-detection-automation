@@ -1,0 +1,22 @@
+{
+  "name": "iam-access-key-created",
+  "description": "Static IAM access key created",
+  "mitre_attack": "T1098.001",
+  "severity": "MEDIUM",
+  "pattern": {
+    "source": [
+      "aws.iam"
+    ],
+    "detail-type": [
+      "AWS API Call via CloudTrail"
+    ],
+    "detail": {
+      "eventSource": [
+        "iam.amazonaws.com"
+      ],
+      "eventName": [
+        "CreateAccessKey"
+      ]
+    }
+  }
+}

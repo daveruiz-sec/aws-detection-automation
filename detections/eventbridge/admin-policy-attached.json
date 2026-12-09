@@ -1,0 +1,31 @@
+{
+  "name": "admin-policy-attached",
+  "description": "AdministratorAccess managed policy attached to a user, group or role",
+  "mitre_attack": "T1098 / T1548",
+  "severity": "HIGH",
+  "pattern": {
+    "source": [
+      "aws.iam"
+    ],
+    "detail-type": [
+      "AWS API Call via CloudTrail"
+    ],
+    "detail": {
+      "eventSource": [
+        "iam.amazonaws.com"
+      ],
+      "eventName": [
+        "AttachUserPolicy",
+        "AttachGroupPolicy",
+        "AttachRolePolicy"
+      ],
+      "requestParameters": {
+        "policyArn": [
+          {
+            "suffix": ":policy/AdministratorAccess"
+          }
+        ]
+      }
+    }
+  }
+}
