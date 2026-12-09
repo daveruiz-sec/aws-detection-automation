@@ -103,6 +103,39 @@ def test_s3_remediation_respects_allow_public_tag():
     assert "allow-public" in summary["actions"][0]["detail"]
 
 
+class TagLookupError(Exception):
+    def __init__(self, code):
+        super().__init__(code)
+        self.response = {"Error": {"Code": code}}
+
+
+class FakeS3TagError(FakeS3):
+    def __init__(self, error):
+        super().__init__()
+        self.error = error
+
+    def get_bucket_tagging(self, Bucket):
+        raise self.error
+
+
+def test_s3_remediation_treats_missing_tag_set_as_untagged():
+    s3 = FakeS3TagError(TagLookupError("NoSuchTagSet"))
+    summary = handle(load("s3-public-bucket.json"), sns=FakeSns(), s3=s3, env={**ENV, "REMEDIATE": "true"})
+    assert s3.blocked[0][0] == "example-public-bucket"
+    assert summary["actions"][0]["applied"] is True
+
+
+def test_s3_remediation_skips_when_tag_lookup_fails():
+    for error in (TagLookupError("AccessDenied"), TimeoutError("timed out")):
+        s3 = FakeS3TagError(error)
+        summary = handle(
+            load("s3-public-bucket.json"), sns=FakeSns(), s3=s3, env={**ENV, "REMEDIATE": "true"}
+        )
+        assert s3.blocked == []
+        assert summary["actions"][0]["applied"] is False
+        assert "could not read bucket tags" in summary["actions"][0]["detail"]
+
+
 def test_resolved_finding_triggers_nothing():
     s3 = FakeS3()
     summary = handle(load("resolved.json"), sns=FakeSns(), s3=s3, env={**ENV, "REMEDIATE": "true"})

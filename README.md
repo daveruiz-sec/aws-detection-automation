@@ -22,7 +22,8 @@ alert fatigue, is the real work. This repo is a small, readable reference for th
 * **Transparent triage.** Findings are normalized from ASFF, scored by severity, active-threat indicators and account
   criticality, and routed by threshold. The logic is ~100 lines of pure Python and easy to tune.
 * **Safe remediation.** The only auto-remediation shipped (re-enable S3 Block Public Access) is **dry-run by default**,
-  honors an `allow-public=true` bucket tag, and never deletes anything.
+  honors an `allow-public=true` bucket tag, skips the bucket when those tags cannot be read, and never
+  deletes anything.
 * **Least privilege.** The Lambda role can publish to two topics and touch S3 public-access settings, nothing else.
 
 ## Detections
