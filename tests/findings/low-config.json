@@ -1,0 +1,33 @@
+{
+  "source": "aws.securityhub",
+  "detail-type": "Security Hub Findings - Imported",
+  "detail": {
+    "findings": [
+      {
+        "Id": "arn:aws:securityhub:us-east-1:111122223333:finding/example-EBS-de",
+        "ProductName": "Security Hub",
+        "Title": "EBS default encryption should be enabled",
+        "Severity": {
+          "Label": "LOW"
+        },
+        "AwsAccountId": "111122223333",
+        "Region": "us-east-1",
+        "GeneratorId": "security-control/EC2.7",
+        "Types": [],
+        "Resources": [
+          {
+            "Type": "AwsAccount",
+            "Id": "AWS::::Account:111122223333"
+          }
+        ],
+        "Workflow": {
+          "Status": "NEW"
+        },
+        "RecordState": "ACTIVE",
+        "Compliance": {
+          "Status": "FAILED"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "source": "aws.signin",
+  "detail-type": "AWS Console Sign In via CloudTrail",
+  "detail": {
+    "eventName": "ConsoleLogin",
+    "userIdentity": {
+      "type": "IAMUser"
+    },
+    "additionalEventData": {
+      "MFAUsed": "No"
+    },
+    "responseElements": {
+      "ConsoleLogin": "Failure"
+    }
+  }
+}
