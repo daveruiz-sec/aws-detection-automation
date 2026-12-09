@@ -1,0 +1,10 @@
+{
+  "source": "aws.ec2",
+  "detail-type": "AWS API Call via CloudTrail",
+  "detail": {
+    "eventType": "AwsServiceEvent",
+    "userIdentity": {
+      "type": "Root"
+    }
+  }
+}

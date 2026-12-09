@@ -1,0 +1,17 @@
+{
+  "source": "aws.iam",
+  "detail-type": "AWS API Call via CloudTrail",
+  "detail": {
+    "eventSource": "iam.amazonaws.com",
+    "eventName": "AttachRolePolicy",
+    "eventType": "AwsApiCall",
+    "userIdentity": {
+      "type": "IAMUser",
+      "userName": "example-user"
+    },
+    "requestParameters": {
+      "roleName": "example-role",
+      "policyArn": "arn:aws:iam::aws:policy/ReadOnlyAccess"
+    }
+  }
+}

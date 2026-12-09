@@ -1,0 +1,26 @@
+{
+  "name": "scp-changed",
+  "description": "Service control policy created, updated, attached or detached",
+  "mitre_attack": "T1562",
+  "severity": "HIGH",
+  "pattern": {
+    "source": [
+      "aws.organizations"
+    ],
+    "detail-type": [
+      "AWS API Call via CloudTrail"
+    ],
+    "detail": {
+      "eventSource": [
+        "organizations.amazonaws.com"
+      ],
+      "eventName": [
+        "AttachPolicy",
+        "DetachPolicy",
+        "UpdatePolicy",
+        "DeletePolicy",
+        "DisablePolicyType"
+      ]
+    }
+  }
+}

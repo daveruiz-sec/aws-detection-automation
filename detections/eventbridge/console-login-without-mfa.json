@@ -1,0 +1,34 @@
+{
+  "name": "console-login-without-mfa",
+  "description": "Successful console login by an IAM user without MFA",
+  "mitre_attack": "T1078.004",
+  "severity": "HIGH",
+  "pattern": {
+    "source": [
+      "aws.signin"
+    ],
+    "detail-type": [
+      "AWS Console Sign In via CloudTrail"
+    ],
+    "detail": {
+      "eventName": [
+        "ConsoleLogin"
+      ],
+      "userIdentity": {
+        "type": [
+          "IAMUser"
+        ]
+      },
+      "additionalEventData": {
+        "MFAUsed": [
+          "No"
+        ]
+      },
+      "responseElements": {
+        "ConsoleLogin": [
+          "Success"
+        ]
+      }
+    }
+  }
+}

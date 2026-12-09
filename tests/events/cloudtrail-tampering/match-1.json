@@ -1,0 +1,13 @@
+{
+  "source": "aws.cloudtrail",
+  "detail-type": "AWS API Call via CloudTrail",
+  "detail": {
+    "eventSource": "cloudtrail.amazonaws.com",
+    "eventName": "StopLogging",
+    "eventType": "AwsApiCall",
+    "userIdentity": {
+      "type": "IAMUser",
+      "userName": "example-user"
+    }
+  }
+}

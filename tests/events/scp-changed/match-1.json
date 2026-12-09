@@ -1,0 +1,13 @@
+{
+  "source": "aws.organizations",
+  "detail-type": "AWS API Call via CloudTrail",
+  "detail": {
+    "eventSource": "organizations.amazonaws.com",
+    "eventName": "DetachPolicy",
+    "eventType": "AwsApiCall",
+    "userIdentity": {
+      "type": "IAMUser",
+      "userName": "example-user"
+    }
+  }
+}

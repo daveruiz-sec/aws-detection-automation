@@ -1,0 +1,33 @@
+{
+  "source": "aws.securityhub",
+  "detail-type": "Security Hub Findings - Imported",
+  "detail": {
+    "findings": [
+      {
+        "Id": "arn:aws:securityhub:us-east-1:111122223333:finding/example-S3-gen",
+        "ProductName": "Security Hub",
+        "Title": "S3 general purpose buckets should block public access",
+        "Severity": {
+          "Label": "HIGH"
+        },
+        "AwsAccountId": "111122223333",
+        "Region": "us-east-1",
+        "GeneratorId": "security-control/S3.8",
+        "Types": [],
+        "Resources": [
+          {
+            "Type": "AwsS3Bucket",
+            "Id": "arn:aws:s3:::example-public-bucket"
+          }
+        ],
+        "Workflow": {
+          "Status": "NEW"
+        },
+        "RecordState": "ACTIVE",
+        "Compliance": {
+          "Status": "FAILED"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "source": "aws.securityhub",
+  "detail-type": "Security Hub Findings - Imported",
+  "detail": {
+    "findings": [
+      {
+        "Id": "arn:aws:securityhub:us-east-1:111122223333:finding/example-Creden",
+        "ProductName": "GuardDuty",
+        "Title": "Credentials for instance role were used from an external IP address",
+        "Severity": {
+          "Label": "HIGH"
+        },
+        "AwsAccountId": "111122223333",
+        "Region": "us-east-1",
+        "GeneratorId": "arn:aws:guardduty:us-east-1:111122223333:detector/example",
+        "Types": [
+          "TTPs/Credential Access/InstanceCredentialExfiltration.OutsideAWS"
+        ],
+        "Resources": [
+          {
+            "Type": "AwsEc2Instance",
+            "Id": "arn:aws:ec2:us-east-1:111122223333:instance/i-0123456789abcdef0"
+          }
+        ],
+        "Workflow": {
+          "Status": "NEW"
+        },
+        "RecordState": "ACTIVE"
+      }
+    ]
+  }
+}
