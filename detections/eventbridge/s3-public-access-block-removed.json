@@ -15,7 +15,7 @@
         "s3.amazonaws.com"
       ],
       "eventName": [
-        "DeletePublicAccessBlock",
+        "DeleteBucketPublicAccessBlock",
         "DeleteAccountPublicAccessBlock"
       ]
     }

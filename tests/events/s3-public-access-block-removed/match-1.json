@@ -3,7 +3,7 @@
   "detail-type": "AWS API Call via CloudTrail",
   "detail": {
     "eventSource": "s3.amazonaws.com",
-    "eventName": "DeletePublicAccessBlock",
+    "eventName": "DeleteBucketPublicAccessBlock",
     "eventType": "AwsApiCall",
     "userIdentity": {
       "type": "IAMUser",
