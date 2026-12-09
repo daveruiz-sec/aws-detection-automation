@@ -5,6 +5,11 @@ data "aws_region" "current" {}
 locals {
   account_id = data.aws_caller_identity.current.account_id
   partition  = data.aws_partition.current.partition
+  region     = data.aws_region.current.region
+  alert_topic_arns = [
+    "arn:${local.partition}:sns:${local.region}:${local.account_id}:${var.name_prefix}-page",
+    "arn:${local.partition}:sns:${local.region}:${local.account_id}:${var.name_prefix}-ticket",
+  ]
 
   all_rules = {
     for f in fileset("${path.module}/../detections/eventbridge", "*.json") :
@@ -37,6 +42,29 @@ data "aws_iam_policy_document" "key" {
     principals {
       type        = "Service"
       identifiers = ["events.amazonaws.com"]
+    }
+  }
+
+  # Email and other subscriptions cannot be delivered until SNS itself can
+  # encrypt stored messages and decrypt them. The topic ARN is built from the
+  # name rather than the topic resource, which would cycle with this key.
+  statement {
+    sid       = "AllowSNSToUseAlertTopics"
+    actions   = ["kms:Decrypt", "kms:GenerateDataKey*"]
+    resources = ["*"]
+    principals {
+      type        = "Service"
+      identifiers = ["sns.amazonaws.com"]
+    }
+    condition {
+      test     = "ArnEquals"
+      variable = "aws:SourceArn"
+      values   = local.alert_topic_arns
+    }
+    condition {
+      test     = "StringEquals"
+      variable = "kms:EncryptionContext:aws:sns:topicArn"
+      values   = local.alert_topic_arns
     }
   }
 }
